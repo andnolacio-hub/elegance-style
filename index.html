@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172c28">
+<title>ELEGANCE STYLE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2eb;color:#26332e;font-family:Arial,sans-serif}
+header{background:#172c28;color:#e8d6a9;text-align:center;padding:27px 15px}
+header h1{letter-spacing:4px;margin:5px;font-family:Georgia}
+header p{font-size:12px;letter-spacing:2px}
+main{max-width:650px;margin:auto;padding:18px}
+.card{background:white;padding:19px;border-radius:16px;margin-bottom:15px;box-shadow:0 3px 15px #0000000c}
+h2{font-family:Georgia;color:#263d35;font-size:21px}
+label{display:block;font-weight:bold;font-size:13px;margin:13px 0 7px}
+select,button{width:100%;padding:14px;border-radius:9px;border:1px solid #d8d5ca;font-size:15px}
+button{background:#19362e;color:#f4dfac;border:0;font-weight:bold;margin-top:14px}
+.result{background:#f2eee3;padding:17px;border-radius:12px;line-height:1.8;margin-top:15px}
+footer{text-align:center;color:#777;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>ELEGANCE STYLE</h1>
+<p>MODA • ESTILO • ELEGÂNCIA</p>
+<div>Sua imagem. Seu estilo. Sua elegância.</div>
+</header>
+<main>
+<div class="card">
+<h2>Monte seu look</h2>
+<label>Escolha seu estilo</label>
+<select id="gender">
+<option value="masculino">Masculino</option>
+<option value="feminino">Feminino</option>
+</select>
+<label>Qual ocasião?</label>
+<select id="occasion">
+<option value="trabalho">Trabalho e escritório</option>
+<option value="reuniao">Reunião profissional</option>
+<option value="social">Evento social elegante</option>
+<option value="casual">Casual elegante</option>
+<option value="igreja">Igreja</option>
+<option value="passeio">Passeio</option>
+</select>
+<label>Escolha uma cor principal</label>
+<select id="color">
+<option value="azul">Azul-marinho</option>
+<option value="preto">Preto</option>
+<option value="bege">Bege</option>
+<option value="branco">Branco</option>
+<option value="cinza">Cinza</option>
+<option value="verde">Verde</option>
+<option value="vinho">Vinho</option>
+<option value="marrom">Marrom</option>
+</select>
+<button onclick="montarLook()">CRIAR MINHA COMBINAÇÃO</button>
+</div>
+<div class="card">
+<h2>Seu consultor de moda</h2>
+<div id="result" class="result">Escolha suas preferências acima para descobrir seu próximo look elegante.</div>
+</div>
+<div class="card">
+<h2>Regras de elegância</h2>
+<p>• Combine no máximo três cores principais.</p>
+<p>• Escolha sapatos adequados à ocasião.</p>
+<p>• Prefira acessórios discretos.</p>
+<p>• Observe o caimento e a harmonia das peças.</p>
+</div>
+</main>
+<footer>ELEGANCE STYLE © 2026<br>Consultoria inteligente de moda</footer>
+<script>
+function montarLook(){
+const g=document.getElementById('gender').value;
+const o=document.getElementById('occasion').value;
+const c=document.getElementById('color').value;
+const cores={
+azul:['Branco','Bege','Marrom'],preto:['Branco','Cinza','Caramelo'],
+bege:['Branco','Marrom','Azul-marinho'],branco:['Azul-marinho','Cinza','Bege'],
+cinza:['Branco','Preto','Vinho'],verde:['Bege','Branco','Marrom'],
+vinho:['Preto','Cinza','Bege'],marrom:['Creme','Branco','Azul-marinho']
+};
+const ocasiao={trabalho:'Visual profissional e alinhado',reuniao:'Visual refinado e sofisticado',
+social:'Produção social elegante',casual:'Visual casual chic',igreja:'Visual discreto e elegante',
+passeio:'Visual confortável e moderno'};
+const sapato=g==='masculino'?
+(o==='casual'||o==='passeio'?'Mocassim ou tênis casual elegante':'Oxford ou Derby social'):
+(o==='casual'||o==='passeio'?'Sapatilha, mocassim ou tênis elegante':'Scarpin, sandália social ou sapatilha refinada');
+const roupa=g==='masculino'?
+'Camisa bem ajustada, calça de alfaiataria e blazer conforme a ocasião':
+'Blusa ou camisa elegante, calça de alfaiataria ou saia e blazer conforme a ocasião';
+const acessorio=g==='masculino'?'Cinto combinando com o sapato e relógio discreto':'Bolsa estruturada, brincos discretos e acessórios delicados';
+document.getElementById('result').innerHTML=
+'<b>'+ocasiao[o]+'</b><br><br><b>Roupa:</b> '+roupa+
+'<br><b>Cor principal:</b> '+c.toUpperCase()+
+'<br><b>Cores complementares:</b> '+cores[c].join(', ')+
+'<br><b>Sapatos:</b> '+sapato+'<br><b>Acessórios:</b> '+acessorio+
+'<br><br><b>Dica do consultor:</b> Mantenha harmonia entre as cores e escolha peças com bom caimento.';
+}
+</script>
+</body>
+</html>
