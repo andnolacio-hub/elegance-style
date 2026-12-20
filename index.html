@@ -92,7 +92,7 @@ $('tryButton').addEventListener('click',async()=>{
   message.textContent='Enviando sua foto. Aguarde...';
   try{
     const form=new FormData();
-    form.append('personPhoto',photo);
+    form.append('personPhoto',photo,'person.jpg');
     form.append('productImageUrl',productUrl);
     form.append('productTitle',title);
     const response=await fetch('https://elegance-style-api.onrender.com/api/try-on',{method:'POST',body:form});
