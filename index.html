@@ -74,9 +74,14 @@ eno</option><option>Quente</option><option>Frio</option></select></div>
 <div><label for="tryShoes">Calçado</label><select id="tryShoes"><option>Sapato social</option><option>Tênis</option><option>Sandália</option><option>Bota</option><option>Sapatilha</option></select></div>
 <div><label for="tryColor">Cor desejada</label><input id="tryColor" placeholder="Ex.: azul-marinho"></div>
 </div>
-<div class="actions"><button class="primary" id="tryButton">Preparar experimentação</button></div>
-<div id="tryMessage" class="result hidden"></div>
-<p class="notice">A troca realista de roupas na sua foto ainda depende da conexão com um serviço externo de inteligência artificial. Esta versão prepara a experiência, mas não altera a imagem nem envia sua foto para nenhum serviço.</p>
+<label for="productImageUrl">Link público da foto da roupa (HTTPS)</label>
+<input id="productImageUrl" type="url" placeholder="https://.../foto-da-roupa.jpg">
+<label for="productTitle">Nome da peça</label>
+<input id="productTitle" type="text" placeholder="Ex.: camisa social azul">
+<div class="actions"><button class="primary" id="tryButton">✨ Experimentar roupa na minha foto</button></div>
+<div id="tryMessage" class="result hidden" aria-live="polite"></div>
+<img id="tryResultImage" class="preview hidden" alt="Resultado do provador virtual">
+<p class="notice">Ao tocar em Experimentar, sua foto será enviada ao servidor ELEGANCE STYLE e ao serviço Genlook para gerar uma visualização por IA. Use apenas fotos que você tem autorização para enviar. O resultado é ilustrativo e pode não representar exatamente o caimento ou tamanho da peça.</p>
 </div>
 </section>
 
@@ -128,10 +133,36 @@ $('makeLook').onclick=()=>{
  $('lookResult').classList.remove('hidden');
 };
 $('personPhoto').onchange=()=>readFile($('personPhoto').files[0],src=>{if(src){$('personPreview').src=src;$('personPreview').classList.remove('hidden')}});
-$('tryButton').onclick=()=>{
- if(!$('personPhoto').files[0]){$('tryMessage').textContent='Envie primeiro uma foto para preparar a experimentação.'}
- else{$('tryMessage').innerHTML='<b>Foto carregada e escolhas registradas.</b><p>Peça: '+$('tryTop').value+' · '+$('tryBottom').value+' · '+$('tryShoes').value+'.</p><p>A geração da imagem realista será ativada quando conectarmos o serviço de IA.</p>'}
- $('tryMessage').classList.remove('hidden');
+$('tryButton').onclick=async()=>{
+ const photo=$('personPhoto').files[0];
+ const productUrl=$('productImageUrl').value.trim();
+ const title=$('productTitle').value.trim() || [$('tryTop').value,$('tryBottom').value,$('tryShoes').value,$('tryColor').value].filter(Boolean).join(' / ');
+ const message=$('tryMessage');
+ const resultImage=$('tryResultImage');
+ resultImage.classList.add('hidden');
+ if(!photo){message.textContent='Envie primeiro uma foto sua.';message.classList.remove('hidden');return;}
+ if(!productUrl || !/^https:\/\/.+/i.test(productUrl)){message.textContent='Informe o link HTTPS público da foto da roupa. A Genlook precisa receber a imagem da peça.';message.classList.remove('hidden');return;}
+ const button=$('tryButton');
+ button.disabled=true;button.textContent='Gerando seu look...';
+ message.textContent='Enviando sua foto para gerar a visualização. Aguarde.';
+ message.classList.remove('hidden');
+ try{
+  const form=new FormData();
+  form.append('personPhoto',photo);
+  form.append('productImageUrl',productUrl);
+  form.append('productTitle',title);
+  const response=await fetch('https://elegance-style-api.onrender.com/api/try-on',{method:'POST',body:form});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error || 'Não foi possível gerar a experimentação.');
+  if(!data.resultImageUrl) throw new Error('O servidor não retornou a imagem. Verifique os logs do Render.');
+  resultImage.src=data.resultImageUrl;
+  resultImage.classList.remove('hidden');
+  message.textContent='Sua visualização foi gerada! Confira o resultado abaixo.';
+ }catch(error){
+  message.textContent='Não foi possível concluir: '+(error.message || 'erro de conexão')+'. Verifique a integração Genlook no servidor.';
+ }finally{
+  button.disabled=false;button.textContent='✨ Experimentar roupa na minha foto';
+ }
 };
 function renderWardrobe(){const arr=get('es_wardrobe');$('wardrobeList').innerHTML=arr.length?'': '<p class="small">Nenhuma peça cadastrada ainda.</p>';arr.forEach((x,i)=>{const d=document.createElement('div');d.className='item';d.innerHTML=`${x.photo?`<img class="thumb" src="${x.photo}" alt="">`:'<div class="thumb"></div>'}<div><strong></strong><span class="small"></span></div><button class="secondary">Excluir</button>`;d.querySelector('strong').textContent=x.name;d.querySelector('span').textContent=x.type+' · '+x.color;d.querySelector('button').onclick=()=>{arr.splice(i,1);put('es_wardrobe',arr);renderWardrobe()};$('wardrobeList').append(d)})}
 $('addPiece').onclick=()=>{const name=$('pieceName').value.trim();if(!name){alert('Digite o nome da peça.');return}readFile($('piecePhoto').files[0],photo=>{const a=get('es_wardrobe');a.push({name,type:$('pieceType').value,color:$('pieceColor').value||'cor não informada',photo});put('es_wardrobe',a);$('pieceName').value='';$('pieceColor').value='';$('piecePhoto').value='';renderWardrobe()})};
