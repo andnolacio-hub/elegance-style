@@ -6,34 +6,26 @@
 <meta name="theme-color" content="#102b25">
 <title>ELEGANCE STYLE</title>
 <style>
-:root{--bg:#f5f2eb;--ink:#18231f;--green:#102b25;--green2:#1c4036;--gold:#bd9851;--muted:#718078;--line:#e4ded1;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:linear-gradient(135deg,#0b211c,#1d4438);color:#fff;padding:25px 18px 20px}
-.top{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:2px}.brand span{color:#dfbd79}
-.tag{color:#d9dfd9;font-size:12px;letter-spacing:1.3px;text-transform:uppercase}
-main{max-width:980px;margin:20px auto;padding:0 14px 45px}
-nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}
-nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--green);border-radius:30px;padding:10px 15px;font-weight:650}
-nav button.active{background:var(--green);color:#fff;border-color:var(--green)}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:0 8px 24px #16281c0a}
-h1,h2,h3{font-family:Georgia,serif;font-weight:500;margin:0 0 10px}h1{font-size:27px}h2{font-size:22px}h3{font-size:18px}
-p{margin:6px 0 12px;color:#5d6a63}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+:root{--bg:#f5f2eb;--ink:#18231f;--green:#102b25;--gold:#bd9851;--line:#e4ded1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{background:linear-gradient(135deg,#0b211c,#1d4438);color:white;padding:25px 18px}
+.top{max-width:980px;margin:auto;display:flex;justify-content:space-between;gap:15px;align-items:center}
+.brand{font:25px Georgia,serif;letter-spacing:2px}.brand span{color:#dfbd79}.tag{font-size:12px;color:#d9dfd9}
+main{max-width:980px;margin:20px auto;padding:0 14px 45px}nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--green);border-radius:30px;padding:10px 15px;font-weight:650}
+nav button.active,button.primary{background:var(--green);color:white;border-color:var(--green)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:15px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:500;margin:0 0 10px}h1{font-size:27px}
+p{color:#5d6a63}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 label{display:block;font-size:12px;font-weight:700;color:#53635a;margin:10px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d9ded8;border-radius:11px;background:#fff;color:var(--ink);font:inherit}
-input[type=file]{padding:9px}button.primary{background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px 17px;font-weight:700}
-button.secondary{background:#f3eee3;color:var(--green);border:1px solid #e3d8c4;border-radius:12px;padding:11px 14px;font-weight:700}
-button:active{transform:scale(.99)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+input,select{width:100%;padding:12px;border:1px solid #d9ded8;border-radius:11px;background:white;font:inherit}
+button.primary{border:0;border-radius:12px;padding:13px 17px;font-weight:700}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .result{background:#f7f5ef;border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:14px}
-.pill{display:inline-block;background:#e9efe9;color:#244638;padding:5px 9px;border-radius:20px;font-size:12px;margin:3px}
-.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}
-.item{border:1px solid var(--line);border-radius:13px;padding:11px;margin-top:9px;display:flex;gap:12px;align-items:center}
-.thumb{width:64px;height:70px;border-radius:9px;background:#eee8dc;object-fit:cover;flex-shrink:0}
-.item strong{display:block}.item button{margin-left:auto}
-.preview{width:100%;max-height:330px;object-fit:contain;background:#f5f2eb;border-radius:13px;margin-top:10px}
-.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#faf7ef;border-radius:0 10px 10px 0;color:#62563e;font-size:13px}
+.hidden{display:none!important}.preview{width:100%;max-height:330px;object-fit:contain;background:#f5f2eb;border-radius:13px;margin-top:10px}
+.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#faf7ef;color:#62563e;font-size:13px}
 footer{text-align:center;color:#849087;font-size:12px;padding:15px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.brand{font-size:23px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -45,129 +37,86 @@ footer{text-align:center;color:#849087;font-size:12px;padding:15px}
 <button data-tab="armario">Meu guarda-roupa</button>
 <button data-tab="lojas">Peças de lojas</button>
 </nav>
-
-<section id="looks" class="tab">
-<div class="panel">
-<h1>Monte uma combinação elegante</h1>
-<p>Escolha a ocasião e uma cor. O ELEGANCE STYLE sugere roupas, calçados e acessórios que combinam.</p>
+<section id="looks" class="tab"><div class="panel">
+<h1>Monte uma combinação elegante</h1><p>Escolha a ocasião e uma cor. O ELEGANCE STYLE sugere roupas, calçados e acessórios.</p>
 <div class="grid">
-<div><label for="gender">Estilo</label><select id="gender"><option value="feminino">Feminino</option><option value="masculino">Masculino</option><option value="neutro">Sem preferência</option></select></div>
-<div><label for="occasion">Ocasião</label><select id="occasion"><option value="trabalho">Trabalho</option><option value="reunião">Reunião</option><option value="social">Evento social</option><option value="casual">Casual</option><option value="igreja">Igreja</option><option value="passeio">Passeio</option></select></div>
-<div><label for="color">Cor principal</label><select id="color"><option>Preto</option><option>Branco</option><option>Azul-marinho</option><option>Bege</option><option>Verde</option><option>Vinho</option><option>Marrom</option><option> cinza</option><option>Rosa</option></select></div>
-<div><label for="weather">Clima</label><select id="weather"><option>Am
-eno</option><option>Quente</option><option>Frio</option></select></div>
+<div><label>Estilo</label><select id="gender"><option value="feminino">Feminino</option><option value="masculino">Masculino</option><option value="neutro">Sem preferência</option></select></div>
+<div><label>Ocasião</label><select id="occasion"><option value="trabalho">Trabalho</option><option value="reunião">Reunião</option><option value="social">Evento social</option><option value="casual">Casual</option><option value="igreja">Igreja</option><option value="passeio">Passeio</option></select></div>
+<div><label>Cor principal</label><select id="color"><option>Preto</option><option>Branco</option><option>Azul-marinho</option><option>Bege</option><option>Verde</option><option>Vinho</option><option>Marrom</option><option>Cinza</option><option>Rosa</option></select></div>
+<div><label>Clima</label><select id="weather"><option>Ameno</option><option>Quente</option><option>Frio</option></select></div>
 </div>
-<div class="actions"><button class="primary" id="makeLook">✨ Criar meu look</button></div>
-<div id="lookResult" class="result hidden" aria-live="polite"></div>
-</div>
-</section>
-
-<section id="provador" class="tab hidden">
-<div class="panel">
-<h1>Provador virtual realista</h1>
-<p>Envie uma foto sua e selecione as peças que deseja experimentar.</p>
+<div class="actions"><button class="primary" id="makeLook">✨ Criar meu look</button></div><div id="lookResult" class="result hidden"></div>
+</div></section>
+<section id="provador" class="tab hidden"><div class="panel">
+<h1>Provador virtual</h1><p>Envie uma foto sua e uma foto pública da peça que deseja experimentar.</p>
 <label for="personPhoto">Sua foto (de preferência de corpo inteiro)</label><input id="personPhoto" type="file" accept="image/*">
 <img id="personPreview" class="preview hidden" alt="Prévia da sua foto">
-<div class="grid">
-<div><label for="tryTop">Parte de cima</label><select id="tryTop"><option>Camisa social</option><option>Camiseta</option><option>Blusa</option><option>Blazer</option><option>Vestido</option></select></div>
-<div><label for="tryBottom">Parte de baixo</label><select id="tryBottom"><option>Calça de alfaiataria</option><option>Jeans</option><option>Saia</option><option>Calça casual</option><option>Não se aplica</option></select></div>
-<div><label for="tryShoes">Calçado</label><select id="tryShoes"><option>Sapato social</option><option>Tênis</option><option>Sandália</option><option>Bota</option><option>Sapatilha</option></select></div>
-<div><label for="tryColor">Cor desejada</label><input id="tryColor" placeholder="Ex.: azul-marinho"></div>
-</div>
-<label for="productImageUrl">Link público da foto da roupa (HTTPS)</label>
-<input id="productImageUrl" type="url" placeholder="https://.../foto-da-roupa.jpg">
-<label for="productTitle">Nome da peça</label>
-<input id="productTitle" type="text" placeholder="Ex.: camisa social azul">
-<div class="actions"><button class="primary" id="tryButton">✨ Experimentar roupa na minha foto</button></div>
-<div id="tryMessage" class="result hidden" aria-live="polite"></div>
+<label for="productImageUrl">Link HTTPS público da foto da roupa</label><input id="productImageUrl" type="url" placeholder="https://site.com/foto.jpg">
+<label for="productTitle">Nome da peça</label><input id="productTitle" type="text" placeholder="Ex.: camisa social azul">
+<div class="actions"><button class="primary" id="tryButton" type="button">✨ Experimentar roupa na minha foto</button></div>
+<div id="tryMessage" class="result hidden" role="status" aria-live="polite"></div>
 <img id="tryResultImage" class="preview hidden" alt="Resultado do provador virtual">
-<p class="notice">Ao tocar em Experimentar, sua foto será enviada ao servidor ELEGANCE STYLE e ao serviço Genlook para gerar uma visualização por IA. Use apenas fotos que você tem autorização para enviar. O resultado é ilustrativo e pode não representar exatamente o caimento ou tamanho da peça.</p>
-</div>
-</section>
-
-<section id="armario" class="tab hidden">
-<div class="panel">
-<h1>Meu guarda-roupa</h1><p>Cadastre suas peças para montar combinações com o que você já tem.</p>
-<div class="grid">
-<div><label for="pieceName">Nome da peça</label><input id="pieceName" placeholder="Ex.: camisa branca"></div>
-<div><label for="pieceType">Categoria</label><select id="pieceType"><option>Camisa/blusa</option><option>Calça</option><option>Vestido</option><option>Blazer/casaco</option><option>Saia</option><option>Calçado</option><option>Acessório</option></select></div>
-<div><label for="pieceColor">Cor</label><input id="pieceColor" placeholder="Ex.: branco"></div>
-<div><label for="piecePhoto">Foto da peça (opcional)</label><input id="piecePhoto" type="file" accept="image/*"></div>
-</div><div class="actions"><button class="primary" id="addPiece">Adicionar ao guarda-roupa</button></div>
-<div id="wardrobeList"></div>
-</div>
-</section>
-
-<section id="lojas" class="tab hidden">
-<div class="panel">
-<h1>Peças de lojas</h1><p>Guarde referências de produtos encontrados em lojas para planejar seus looks.</p>
-<label for="storeName">Nome da peça</label><input id="storeName" placeholder="Ex.: blazer feminino bege">
-<div class="grid">
-<div><label for="store">Loja</label><input id="store" placeholder="Nome da loja"></div>
-<div><label for="storePrice">Preço (opcional)</label><input id="storePrice" placeholder="Ex.: R$ 149,90"></div>
-</div>
-<label for="storeUrl">Link do produto</label><input id="storeUrl" type="url" placeholder="https://...">
-<div class="actions"><button class="primary" id="addStore">Salvar referência</button></div>
-<div class="notice">O aplicativo não compra produtos nem importa automaticamente o catálogo das lojas nesta versão. Você pode salvar o link do item e abrir a página da loja.</div>
-<div id="storeList"></div>
-</div>
-</section>
+<p class="notice">Sua foto será enviada ao servidor ELEGANCE STYLE e ao serviço Genlook para gerar a visualização. Use somente fotos que você tem autorização para enviar. O resultado é ilustrativo.</p>
+</div></section>
+<section id="armario" class="tab hidden"><div class="panel"><h1>Meu guarda-roupa</h1><p>Em breve: cadastro e organização das suas peças.</p></div></section>
+<section id="lojas" class="tab hidden"><div class="panel"><h1>Peças de lojas</h1><p>Em breve: salve referências de roupas e lojas.</p></div></section>
 <footer>ELEGANCE STYLE · Sua elegância, do seu jeito.</footer>
 </main>
 <script>
+'use strict';
 const $=id=>document.getElementById(id);
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
- document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden');
-}));
-const readFile=(file,cb)=>{if(!file){cb('');return}const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)};
-const get=(k)=>JSON.parse(localStorage.getItem(k)||'[]'),put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-$('makeLook').onclick=()=>{
- const g=$('gender').value,o=$('occasion').value,c=$('color').value.toLowerCase(),w=$('weather').value;
- let top,bottom,shoe,extra;
- if(g==='masculino'){top=o==='social'||o==='trabalho'||o==='reunião'?'Camisa bem cortada ou polo de boa qualidade':'Camiseta lisa ou camisa casual';bottom=o==='social'||o==='trabalho'||o==='reunião'?'Calça de alfaiataria':'Jeans escuro ou chino';shoe=o==='social'||o==='trabalho'||o==='reunião'?'Sapato de couro ou loafer':'Tênis limpo ou sapatênis';}
- else{top=o==='social'||o==='trabalho'||o==='reunião'?'Blusa estruturada ou camisa elegante':'Blusa de bom caimento';bottom=o==='social'||o==='trabalho'||o==='reunião'?'Calça de alfaiataria ou saia midi':'Jeans reto ou saia confortável';shoe=o==='social'||o==='trabalho'||o==='reunião'?'Scarpin, loafer ou sapatilha':'Tênis neutro ou sandália';}
- if(o==='social'||o==='igreja'){extra='Acrescente um acessório discreto e uma terceira peça, como blazer ou cardigan.'}else{extra='Finalize com relógio, bolsa ou cinto em tom coordenado.'}
- const combos={preto:'branco, bege, cinza ou vinho',branco:'azul-marinho, bege, jeans ou verde', 'azul-marinho':'branco, bege, caramelo ou cinza',bege:'branco, marrom, verde ou azul-marinho',verde:'bege, branco, jeans ou marrom',vinho:'preto, bege, cinza ou branco',marrom:'creme, branco, verde ou azul-claro',cinza:'preto, branco, vinho ou azul-marinho',rosa:'branco, cinza, bege ou jeans'};
- $('lookResult').innerHTML=`<h3>Sua combinação sugerida</h3><p><span class="pill">${o}</span><span class="pill">${g}</span><span class="pill">Base ${c}</span></p><p><b>Parte de cima:</b> ${top}.</p><p><b>Parte de baixo:</b> ${bottom}.</p><p><b>Calçado:</b> ${shoe}.</p><p><b>Cores que combinam:</b> ${combos[c]||'branco, bege, preto ou azul-marinho'}.</p><p><b>Acabamento:</b> ${extra} ${w==='Frio'?'Considere um casaco elegante.':w==='Quente'?'Prefira tecidos leves e respiráveis.':''}</p>`;
+document.querySelectorAll('nav button').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+    button.classList.add('active');
+    document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));
+    $(button.dataset.tab).classList.remove('hidden');
+  });
+});
+$('personPhoto').addEventListener('change',()=>{
+  const file=$('personPhoto').files[0];
+  if(!file)return;
+  if(!file.type.startsWith('image/')){alert('Escolha um arquivo de imagem.');return;}
+  $('personPreview').src=URL.createObjectURL(file);
+  $('personPreview').classList.remove('hidden');
+});
+$('tryButton').addEventListener('click',async()=>{
+  const button=$('tryButton'), message=$('tryMessage'), result=$('tryResultImage');
+  message.classList.remove('hidden'); result.classList.add('hidden');
+  const photo=$('personPhoto').files[0];
+  const productUrl=$('productImageUrl').value.trim();
+  const title=$('productTitle').value.trim()||'Peça de roupa';
+  if(!photo){message.textContent='Primeiro escolha sua foto.';return;}
+  if(!productUrl||!/^https:\/\/\S+$/i.test(productUrl)){message.textContent='Informe o link HTTPS público da foto da roupa.';return;}
+  button.disabled=true;button.textContent='Enviando...';
+  message.textContent='Enviando sua foto. Aguarde...';
+  try{
+    const form=new FormData();
+    form.append('personPhoto',photo);
+    form.append('productImageUrl',productUrl);
+    form.append('productTitle',title);
+    const response=await fetch('https://elegance-style-api.onrender.com/api/try-on',{method:'POST',body:form});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||'Falha no servidor ('+response.status+').');
+    if(!data.resultImageUrl)throw new Error('O servidor não retornou o endereço da imagem.');
+    result.src=data.resultImageUrl;result.classList.remove('hidden');
+    message.textContent='Visualização gerada com sucesso!';
+  }catch(error){
+    message.textContent='Erro: '+(error.message||'não foi possível conectar ao servidor.');
+  }finally{
+    button.disabled=false;button.textContent='✨ Experimentar roupa na minha foto';
+  }
+});
+$('makeLook').addEventListener('click',()=>{
+ const g=$('gender').value,o=$('occasion').value,c=$('color').value,w=$('weather').value;
+ const formal=['social','trabalho','reunião'].includes(o);
+ const male=g==='masculino';
+ const top=male?(formal?'Camisa bem cortada':'Camiseta lisa ou camisa casual'):(formal?'Blusa estruturada ou camisa elegante':'Blusa de bom caimento');
+ const bottom=male?(formal?'Calça de alfaiataria':'Jeans escuro ou chino'):(formal?'Calça de alfaiataria ou saia midi':'Jeans reto ou saia confortável');
+ const shoe=male?(formal?'Sapato de couro ou loafer':'Tênis limpo'):(formal?'Scarpin, loafer ou sapatilha':'Tênis neutro ou sandália');
+ $('lookResult').textContent='Sugestão: '+top+'; '+bottom+'; '+shoe+'. Cor principal: '+c+'. '+(w==='Frio'?'Considere um casaco elegante.':'Prefira peças adequadas ao clima.');
  $('lookResult').classList.remove('hidden');
-};
-$('personPhoto').onchange=()=>readFile($('personPhoto').files[0],src=>{if(src){$('personPreview').src=src;$('personPreview').classList.remove('hidden')}});
-$('tryButton').onclick=async()=>{
- const photo=$('personPhoto').files[0];
- const productUrl=$('productImageUrl').value.trim();
- const title=$('productTitle').value.trim() || [$('tryTop').value,$('tryBottom').value,$('tryShoes').value,$('tryColor').value].filter(Boolean).join(' / ');
- const message=$('tryMessage');
- const resultImage=$('tryResultImage');
- resultImage.classList.add('hidden');
- if(!photo){message.textContent='Envie primeiro uma foto sua.';message.classList.remove('hidden');return;}
- if(!productUrl || !/^https:\/\/.+/i.test(productUrl)){message.textContent='Informe o link HTTPS público da foto da roupa. A Genlook precisa receber a imagem da peça.';message.classList.remove('hidden');return;}
- const button=$('tryButton');
- button.disabled=true;button.textContent='Gerando seu look...';
- message.textContent='Enviando sua foto para gerar a visualização. Aguarde.';
- message.classList.remove('hidden');
- try{
-  const form=new FormData();
-  form.append('personPhoto',photo);
-  form.append('productImageUrl',productUrl);
-  form.append('productTitle',title);
-  const response=await fetch('https://elegance-style-api.onrender.com/api/try-on',{method:'POST',body:form});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok) throw new Error(data.error || 'Não foi possível gerar a experimentação.');
-  if(!data.resultImageUrl) throw new Error('O servidor não retornou a imagem. Verifique os logs do Render.');
-  resultImage.src=data.resultImageUrl;
-  resultImage.classList.remove('hidden');
-  message.textContent='Sua visualização foi gerada! Confira o resultado abaixo.';
- }catch(error){
-  message.textContent='Não foi possível concluir: '+(error.message || 'erro de conexão')+'. Verifique a integração Genlook no servidor.';
- }finally{
-  button.disabled=false;button.textContent='✨ Experimentar roupa na minha foto';
- }
-};
-function renderWardrobe(){const arr=get('es_wardrobe');$('wardrobeList').innerHTML=arr.length?'': '<p class="small">Nenhuma peça cadastrada ainda.</p>';arr.forEach((x,i)=>{const d=document.createElement('div');d.className='item';d.innerHTML=`${x.photo?`<img class="thumb" src="${x.photo}" alt="">`:'<div class="thumb"></div>'}<div><strong></strong><span class="small"></span></div><button class="secondary">Excluir</button>`;d.querySelector('strong').textContent=x.name;d.querySelector('span').textContent=x.type+' · '+x.color;d.querySelector('button').onclick=()=>{arr.splice(i,1);put('es_wardrobe',arr);renderWardrobe()};$('wardrobeList').append(d)})}
-$('addPiece').onclick=()=>{const name=$('pieceName').value.trim();if(!name){alert('Digite o nome da peça.');return}readFile($('piecePhoto').files[0],photo=>{const a=get('es_wardrobe');a.push({name,type:$('pieceType').value,color:$('pieceColor').value||'cor não informada',photo});put('es_wardrobe',a);$('pieceName').value='';$('pieceColor').value='';$('piecePhoto').value='';renderWardrobe()})};
-function renderStores(){const arr=get('es_stores');$('storeList').innerHTML=arr.length?'':'<p class="small">Nenhuma referência salva ainda.</p>';arr.forEach((x,i)=>{const d=document.createElement('div');d.className='item';const info=document.createElement('div');info.style.flex='1';const strong=document.createElement('strong');strong.textContent=x.name;const small=document.createElement('div');small.className='small';small.textContent=[x.store,x.price].filter(Boolean).join(' · ');info.append(strong,small);if(x.url){const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent='Abrir produto';a.className='small';info.append(a)}const del=document.createElement('button');del.className='secondary';del.textContent='Excluir';del.onclick=()=>{arr.splice(i,1);put('es_stores',arr);renderStores()};d.append(info,del);$('storeList').append(d)})}
-$('addStore').onclick=()=>{const name=$('storeName').value.trim();if(!name){alert('Digite o nome da peça.');return}const url=$('storeUrl').value.trim();if(url&&!/^https?:\\/\\//i.test(url)){alert('Informe um link iniciado por http:// ou https://');return}const a=get('es_stores');a.push({name,store:$('store').value,price:$('storePrice').value,url});put('es_stores',a);$('storeName').value='';$('store').value='';$('storePrice').value='';$('storeUrl').value='';renderStores()};
-renderWardrobe();renderStores();
+});
 </script>
-</body></html>
+</body>
+</html>
